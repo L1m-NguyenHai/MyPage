@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
   <meta property="og:title" content="Nguyễn Hồng Nguyên Hải">
-  <meta property="og:description" content="Software Engineering student in Đà Nẵng looking for a full-time internship. Come look around my desktop.">
+  <meta property="og:description" content="Software Engineering student in Đà Nẵng looking for a full-time internship.">
   <meta property="og:image" content="https://l1m-nguyenhai.github.io/MyPage/assets/portrait.jpg">
   <style>
     :root { color-scheme: light; --ink: #1d1836; --soft: #5b5673; --sun: #ffc93c; }
@@ -21,112 +21,113 @@
     button { font: inherit; color: inherit; cursor: pointer; }
     :focus-visible { outline: 3px solid #4650d2; outline-offset: 3px; }
     html[lang=en] span[lang=vi], html[lang=vi] span[lang=en] { display: none; }
-    html, body { height: 100%; }
-    body { margin: 0; overflow: hidden; background: #dcebf2; color: var(--ink); font: 16px/1.55 "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif; }
-    .wall { position: fixed; inset: 0; width: 100%; height: 100%; }
-    .fire { opacity: 0; transform-origin: 1330px 452px; }
-    .fire.on { animation: fire 1.6s ease-out; }
-    @keyframes fire { 0% { opacity: 0; transform: scale(.1); } 25%, 70% { opacity: 1; transform: none; } 85% { transform: scale(1.08, .94); } 100% { opacity: 0; transform: scale(1.1); } }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: #dcebf2; color: var(--ink); font: 18px/1.6 "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
+    main { position: relative; isolation: isolate; }
+    .top { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; gap: 4px; height: 64px; padding: 0 max(20px, calc((100vw - 1140px) / 2)); background: #dcebf2; }
+    .top > a:first-child { margin-right: auto; font-weight: 800; letter-spacing: -.02em; text-decoration: none; }
+    .top button { min-width: 44px; min-height: 44px; border: 0; background: none; border-radius: 6px; font-size: 15px; }
+    .top [aria-pressed=true] { font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+    .button { display: inline-flex; align-items: center; min-height: 54px; padding: 0 24px; border-radius: 9px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
+    .button:hover { background: #4650d2; }
+    .top .button { min-height: 44px; padding: 0 16px; margin-left: 10px; font-size: 15px; }
 
-    .icons { position: fixed; left: 18px; top: 18px; display: grid; gap: 2px; }
-    .icons > * { width: 96px; min-height: 84px; padding: 8px 4px; display: grid; justify-items: center; align-content: start; gap: 6px; background: none; border: 0; border-radius: 10px; font-size: 14px; font-weight: 600; line-height: 1.25; text-align: center; text-decoration: none; }
-    .icons > *:hover { background: rgb(255 255 255 / .55); }
-    .icons svg { width: 50px; height: 50px; transition: transform .18s; }
-    .icons > *:hover svg { transform: translateY(-3px) rotate(-4deg); }
+    section { max-width: 1140px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(32px, 6vw, 84px); align-items: center; margin-bottom: clamp(150px, 30vh, 270px); }
+    .flip { grid-template-columns: 1.2fr 1fr; } .flip > .text { order: 2; }
+    .hero { min-height: 100svh; padding-top: 64px; margin-bottom: 110px; grid-template-columns: 1.35fr 1fr; }
+    h1 { font-size: clamp(44px, 6.4vw, 84px); font-weight: 800; line-height: 1.05; letter-spacing: -.045em; }
+    h2 { font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; line-height: 1.08; letter-spacing: -.04em; }
+    .lead { font-size: clamp(19px, 1.8vw, 23px); margin: 22px 0 30px; max-width: 24em; }
+    .lead strong, .award { font-weight: 600; background: var(--sun); border-radius: 4px; padding: .06em .28em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
+    .glance { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 48px; }
+    .glance div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+    .glance dd { font-size: 34px; font-weight: 800; line-height: 1.1; letter-spacing: -.03em; }
+    dt, .meta, li span { color: #4d4865; font-size: 16px; }
+    .text p { margin-top: 18px; } .text .meta { margin-top: 14px; }
+    .text p > a, li a { font-weight: 600; }
 
-    .window { position: fixed; width: min(var(--w), calc(100vw - 24px)); max-height: calc(100dvh - 84px); display: flex; flex-direction: column; background: #fff; border: 2px solid var(--ink); border-radius: 12px; box-shadow: 0 5px 0 var(--ink); }
-    .window[hidden] { display: none; }
-    .window.pop { animation: pop .22s cubic-bezier(.2, 1.2, .4, 1); }
-    @keyframes pop { from { transform: scale(.86) translateY(14px); } }
-    .bar { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 4px 0 16px; min-height: 44px; border-bottom: 2px solid var(--ink); border-radius: 10px 10px 0 0; background: #eceaf2; font-size: 15px; font-weight: 600; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
-    .bar:active { cursor: grabbing; }
-    .front > .bar { background: var(--sun); }
-    .bar button { width: 40px; height: 40px; border: 0; background: none; border-radius: 8px; font-size: 22px; line-height: 1; }
-    .bar button:hover { background: rgb(29 24 54 / .12); }
-    .body { padding: 24px; overflow: auto; }
-
-    h1 { font-size: clamp(38px, 5vw, 60px); font-weight: 800; line-height: 1.06; letter-spacing: -.045em; }
-    h2 { font-size: 26px; font-weight: 800; line-height: 1.2; letter-spacing: -.025em; margin-bottom: 16px; }
-    .home .body { padding: 34px 32px 32px; }
-    .lead { font-size: 19px; margin: 16px 0 24px; }
-    .lead strong { font-weight: 600; box-shadow: inset 0 -.42em var(--sun); }
-    .row { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
-    .button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
-    .glance { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 24px; padding-top: 18px; border-top: 1px solid #dddae6; color: var(--soft); font-size: 15px; }
-    .glance b { color: var(--ink); font-size: 18px; font-weight: 800; }
-    .me { display: none; }
-    .photo .body { padding: 0; }
-    .photo img { width: 100%; border-radius: 0 0 9px 9px; }
-    .facts { display: grid; grid-template-columns: repeat(3, auto); gap: 12px 24px; margin: 0 0 22px; justify-content: start; }
-    .facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
-    .facts dd { font-size: 32px; font-weight: 800; line-height: 1.1; letter-spacing: -.03em; }
-    .facts dt, li span { color: var(--soft); font-size: 15px; }
-    ul { list-style: none; padding: 0; display: grid; gap: 14px; }
-    li a, li strong { font-weight: 600; }
-    li > span { display: block; line-height: 1.45; }
-    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 22px; }
-    .pair a { text-decoration: none; line-height: 1.45; font-size: 15px; }
-    .pair img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 0 0; border: 2px solid var(--ink); border-radius: 8px; margin-bottom: 10px; }
-    .pair strong { display: block; font-size: 19px; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
-    .mail { display: block; font-size: 21px; font-weight: 800; letter-spacing: -.02em; overflow-wrap: anywhere; margin-bottom: 12px; }
-
-    .cat { position: absolute; right: 30px; bottom: calc(100% - 9px); width: 112px; height: 98px; padding: 0; border: 0; background: none; }
+    .frame { position: relative; }
+    .frame > img { width: 100%; background: #fff; border: 2px solid var(--ink); border-radius: 14px; box-shadow: 0 6px 0 var(--ink); }
+    .hero .frame > img { aspect-ratio: 1 / 1.08; object-fit: cover; }
+    .cat { position: absolute; right: 26px; bottom: calc(100% - 9px); width: 112px; height: 98px; padding: 0; border: 0; background: none; }
     .cat svg { display: block; width: 100%; height: 100%; overflow: visible; }
-    .cat .tail { transform-origin: 88px 84px; animation: tail 3.4s ease-in-out infinite; }
+    .tail { transform-origin: 88px 84px; animation: tail 3.4s ease-in-out infinite; }
     @keyframes tail { 50% { transform: rotate(14deg); } }
-    .cat .lids { opacity: 0; animation: blink 4.6s steps(1) infinite; }
+    .lids { opacity: 0; animation: blink 4.6s steps(1) infinite; }
     @keyframes blink { 0%, 96% { opacity: 0; } 93% { opacity: 1; } }
-    .cat .paw { transform-origin: 30px 82px; }
-    .cat.hi .paw { animation: wave .9s ease-in-out; }
+    .paw { transform-origin: 30px 82px; }
+    .hi .paw { animation: wave .9s ease-in-out; }
     @keyframes wave { 20%, 60% { transform: rotate(-34deg) translateY(-6px); } 40%, 80% { transform: rotate(-8deg) translateY(-6px); } }
-    .say { position: absolute; right: 122px; bottom: calc(100% + 40px); padding: 6px 14px; background: #fff; border: 2px solid var(--ink); border-radius: 14px 14px 2px 14px; font-weight: 600; white-space: nowrap; opacity: 0; transform: scale(.7); transform-origin: 100% 100%; transition: .16s; pointer-events: none; }
-    .say.on { opacity: 1; transform: none; }
 
-    .task { position: fixed; inset: auto 0 0; z-index: 9999; height: 54px; padding: 0 12px; display: flex; align-items: center; gap: 6px; background: var(--ink); color: #fff; }
-    .task button { flex: none; min-height: 40px; padding: 0 12px; background: none; border: 0; border-radius: 7px; font-size: 14px; white-space: nowrap; }
-    .task button:hover { background: rgb(255 255 255 / .14); }
-    .open { display: flex; gap: 4px; flex: 1; overflow-x: auto; scrollbar-width: none; }
-    .open [aria-pressed=true] { background: var(--sun); color: var(--ink); font-weight: 600; }
-    .task [data-lang][aria-pressed=true] { font-weight: 800; color: var(--sun); }
-    time { font-size: 15px; font-variant-numeric: tabular-nums; padding: 0 6px; }
+    .mask { position: relative; width: min(94%, 500px); margin: -64px 0 0 auto; padding: 18px 22px 20px; background: #fff; border: 2px solid var(--ink); border-radius: 14px; box-shadow: 0 6px 0 var(--ink); }
+    .mask small { display: block; font-size: 15px; color: #4d4865; }
+    .mask p { font-size: 19px; line-height: 1.9; }
+    .mask i { position: relative; display: inline-block; font-style: normal; font-weight: 600; white-space: nowrap; }
+    .mask i::after { content: attr(data-as); position: absolute; inset: 3px -1px; display: grid; place-items: center; border-radius: 5px; background: var(--ink); color: var(--sun); font-size: 16px; line-height: 1; clip-path: inset(0 0 0 0 round 5px); }
+    .js .mask i::after { clip-path: inset(0 100% 0 0 round 5px); }
+    .js .mask.in i::after { clip-path: inset(0 0 0 0 round 5px); transition: clip-path .55s cubic-bezier(.6, 0, .2, 1) 1.5s; }
+    .js .mask.in i + i::after { transition-delay: 1.9s; }
 
-    @media (max-width: 700px) {
-      .icons { left: 8px; right: 8px; top: 8px; grid-template-columns: repeat(5, 1fr); gap: 2px; }
-      .icons > * { width: auto; min-height: 84px; font-size: 13px; }
-      .icons svg { width: 42px; height: 42px; }
-      .home .body, .body { padding: 22px 20px; }
-      .me { display: block; width: 96px; height: 96px; object-fit: cover; object-position: 30% 22%; border-radius: 50%; margin-bottom: 18px; }
-      .task [data-lang] { padding: 0 8px; }
+    .plain { grid-template-columns: 1fr 1fr; align-items: start; }
+    ul { list-style: none; padding: 0; margin-top: 26px; display: grid; gap: 20px; }
+    li strong { display: block; font-size: 21px; font-weight: 600; line-height: 1.4; }
+    li span { display: block; line-height: 1.5; }
+    .skills { font-size: clamp(20px, 2vw, 25px); font-weight: 600; line-height: 1.55; margin-top: 24px; }
+
+    .js .r { opacity: 0; transform: translateY(44px); }
+    .js .r.in { opacity: 1; transform: none; transition: opacity .7s ease-out var(--d, 0s), transform .9s cubic-bezier(.16, 1, .3, 1) var(--d, 0s); }
+
+    .end { position: relative; min-height: 100svh; padding: 60px 20px 400px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .mail { display: inline-block; font-size: clamp(21px, 4.4vw, 52px); font-weight: 800; letter-spacing: -.035em; margin: 26px 0 18px; overflow-wrap: anywhere; }
+    .end .row { justify-content: center; }
+    .river { position: absolute; inset: auto 0 0; height: 170px; z-index: -2; background: linear-gradient(#1d1836 0 14px, #fff 14px 18px, #8fbdd0 18px); }
+    .pier { position: absolute; bottom: 0; height: 156px; width: 26px; margin-left: -13px; background: #6d7f92; z-index: -2; }
+    .dragon { position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none; overflow: visible; }
+    .dragon path { stroke-linejoin: round; }
+    .fire { opacity: 0; transform: scale(.1); transform-origin: 58px 26px; transition: .3s; }
+    .fire.on { opacity: 1; transform: none; animation: flicker .5s ease-in-out .3s infinite alternate; }
+    @keyframes flicker { to { transform: scale(1.12, .92); } }
+
+    @media (min-width: 801px) and (max-width: 1290px) { .plain { padding: 0 76px; } }
+    @media (max-width: 800px) {
+      body { font-size: 17px; }
+      section, .hero, .flip, .plain { grid-template-columns: minmax(0, 1fr); padding: 0 28px; gap: 36px; margin-bottom: 150px; }
+      .flip > .text { order: 0; }
+      .hero { padding-top: 100px; gap: 116px; margin-bottom: 130px; }
+      .glance { gap: 14px 28px; margin-top: 36px; }
+      .top { padding: 0 20px; } .top .button { margin-left: 4px; padding: 0 14px; }
+      .mask { margin-top: -26px; } .mask p { font-size: 17px; }
+      .end { padding: 60px 28px 330px; }
+      .river { height: 130px; } .pier { height: 116px; width: 18px; }
     }
-    @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; } }
   </style>
 </head>
 <body>
-  <svg class="wall" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <rect width="1600" height="900" fill="#dcebf2"/>
-    <circle cx="1240" cy="190" r="74" fill="#fff"/>
-    <path d="M0 610c160-70 290-120 420-70s210 60 330 10 260-90 400-40 300 60 450 10v380H0z" fill="#c3dae4"/>
-    <rect y="640" width="1600" height="260" fill="#8fbdd0"/>
-    <path d="M120 742h190M430 792h260M880 732h170M1160 802h240M60 842h140M760 862h200" stroke="#b7d5e1" stroke-width="7" stroke-linecap="round"/>
-    <g fill="#6d7f92"><rect x="352" y="600" width="26" height="112"/><rect x="692" y="600" width="26" height="112"/><rect x="1032" y="600" width="26" height="112"/></g>
-    <path d="M190 606C250 520 300 484 365 602M365 602C420 400 640 400 705 602M705 602C760 400 980 400 1045 602M1045 602C1090 470 1150 430 1216 440" fill="none" stroke="#d99a12" stroke-width="36" stroke-linecap="round"/>
-    <path d="M190 602C250 516 300 480 365 598M365 598C420 396 640 396 705 598M705 598C760 396 980 396 1045 598M1045 598C1090 466 1150 426 1216 436" fill="none" stroke="#ffc93c" stroke-width="28" stroke-linecap="round"/>
-    <path d="M190 602l-52-34 14 40-34 22 72-6z" fill="#ffc93c"/>
-    <path d="M1196 404c30-28 70-24 92 2l42 20c6 4 4 12-3 12l-46 2 38 14c6 4 2 13-6 12-40 0-86 2-112-14-16-12-18-34-5-48z" fill="#ffc93c"/><path d="M1206 404l-34-34 10 44M1238 390l-14-40 38 38" fill="#ffc93c"/>
-    <circle cx="1262" cy="414" r="8" fill="#1d1836"/>
-    <g class="fire"><path d="M1332 450c44-46 96-34 172-62-26 28-20 38 6 44-34 6-40 18-22 40-60-18-112 10-156-22z" fill="#ff7a3c"/><path d="M1336 450c34-24 66-20 108-30-16 18-10 24 4 32-40 0-78 14-112-2z" fill="#ffe08a"/></g>
-    <path d="M0 608h1600" stroke="#1d1836" stroke-width="15"/><path d="M0 596h1600" stroke="#fff" stroke-width="4"/>
-  </svg>
-  <nav class="icons"><button type="button" data-open="about"><svg viewBox="0 0 50 50" fill="#fff" stroke="#1d1836" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="38" height="40" rx="4"/><circle cx="25" cy="20" r="7" fill="#ffc93c"/><path d="M12 39c1-8 6-11 13-11s12 3 13 11z" fill="#ffc93c"/></svg><span lang="en">About me</span><span lang="vi">Về tôi</span></button><button type="button" data-open="projects"><svg viewBox="0 0 50 50" fill="#fff" stroke="#1d1836" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a4 4 0 0 1 4-4h11l5 6h18a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#ffc93c"/><path d="M4 22h42" fill="none"/></svg><span lang="en">Projects</span><span lang="vi">Dự án</span></button><button type="button" data-open="work"><svg viewBox="0 0 50 50" fill="#fff" stroke="#1d1836" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M18 14V8h14v6" fill="none"/><rect x="4" y="14" width="42" height="29" rx="4"/><path d="M4 27h42" fill="none"/><rect x="21" y="23" width="8" height="8" rx="1.5" fill="#ffc93c"/></svg><span lang="en">Work</span><span lang="vi">Kinh nghiệm</span></button><button type="button" data-open="contact"><svg viewBox="0 0 50 50" fill="#fff" stroke="#1d1836" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="42" height="31" rx="4"/><path d="M5 13l20 16 20-16" fill="#ffc93c"/></svg><span lang="en">Contact</span><span lang="vi">Liên hệ</span></button><a href="NguyenHongNguyenHai_CV.pdf" target="_blank" rel="noreferrer"><svg viewBox="0 0 50 50" fill="#fff" stroke="#1d1836" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M10 4h20l11 11v31H10z"/><path d="M30 4v11h11" fill="#ffc93c"/><path d="M17 24h17M17 31h17M17 38h10" fill="none"/></svg>CV.pdf</a></nav>
+  <header class="top"><a href="#top">Nguyên Hải</a><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button><a class="button" href="NguyenHongNguyenHai_CV.pdf" target="_blank" rel="noreferrer"><span lang="en">Open CV</span><span lang="vi">Mở CV</span></a></header>
 
-  <section class="window photo" id="photo" style="--w:236px" aria-label="photo" hidden>
-    <div class="bar"><span><span lang="en">me.jpg</span><span lang="vi">anh-toi.jpg</span></span><button type="button" data-close aria-label="Close">&times;</button></div>
-    <div class="body">
-      <img src="assets/portrait.jpg" width="768" height="830" alt="Nguyên Hải hugging a giant teddy bear">
-    </div>
-  </section>
-  <section class="window home" id="home" style="--w:560px" aria-label="home" hidden>
-    <span class="say"><span lang="en">Meow, hi!</span><span lang="vi">Meo, chào bạn!</span></span><button type="button" class="cat" aria-label="Pet the cat"><svg viewBox="0 0 112 98" stroke="#1d1836" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+  <main id="top">
+    <svg class="dragon" aria-hidden="true" fill="none" stroke-linecap="round">
+      <path class="body" stroke="#d99a12"/><path class="body" stroke="#ffc93c"/>
+      <g class="head">
+        <g class="fire" stroke="none"><path d="M70 26c44-46 96-34 172-62-26 28-20 38 6 44-34 6-40 18-22 40-60-18-112 10-156-22z" fill="#ff7a3c" transform="translate(4 0) scale(.72 .8)"/><path d="M74 26c34-24 66-20 108-30-16 18-10 24 4 32-40 0-78 14-112-2z" fill="#ffe08a" transform="translate(4 0) scale(.72 .8)"/></g>
+        <g transform="translate(-1212 -424)" fill="#ffc93c" stroke="#d99a12" stroke-width="3" stroke-linejoin="round"><path d="M1206 404l-34-34 10 44M1238 390l-14-40 38 38"/><path d="M1196 404c30-28 70-24 92 2l42 20c6 4 4 12-3 12l-46 2 38 14c6 4 2 13-6 12-40 0-86 2-112-14-16-12-18-34-5-48z"/><circle cx="1262" cy="414" r="8" fill="#1d1836" stroke="none"/></g>
+      </g>
+    </svg>
+
+    <section class="hero">
+      <div class="text">
+        <h1><span lang="en">Hi, I'm Nguyên&nbsp;Hải</span><span lang="vi">Chào, tôi là Nguyên&nbsp;Hải</span></h1>
+        <p class="lead"><span lang="en">Software Engineering student in Đà&nbsp;Nẵng, looking for a <strong>full-time internship</strong>.</span><span lang="vi">Sinh viên Kỹ thuật phần mềm ở Đà&nbsp;Nẵng, đang tìm vị trí <strong>thực tập toàn thời gian</strong>.</span></p>
+        <p class="row"><a class="button" href="#projects"><span lang="en">See what I've built</span><span lang="vi">Xem tôi đã làm gì</span></a><a href="mailto:nguyenhai.30704@gmail.com"><span lang="en">Email me</span><span lang="vi">Gửi email cho tôi</span></a></p>
+        <dl class="glance">
+          <div><dt>GPA / 4.00</dt><dd>3.58</dd></div>
+          <div><dt>TOEIC / 990</dt><dd>890</dd></div>
+          <div><dt><span lang="en">semesters on scholarship</span><span lang="vi">học kỳ có học bổng</span></dt><dd>6/9</dd></div>
+        </dl>
+      </div>
+      <div class="frame"><button type="button" class="cat" aria-label="Pet the cat"><svg viewBox="0 0 112 98" stroke="#1d1836" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
         <path class="tail" d="M88 86c18 2 24-12 17-24" fill="none" stroke-width="10"/><path class="tail" d="M88 86c18 2 24-12 17-24" fill="none" stroke="#a9a3b5" stroke-width="5.5"/>
         <path d="M26 92c-3-26 8-40 30-40s36 16 34 40z" fill="#a9a3b5"/><path d="M43 92c-2-15 3-24 13-24s15 9 13 24z" fill="#fff" stroke="none"/>
         <path d="M84 70l-8 3M87 79l-9 1" fill="none"/>
@@ -137,50 +138,59 @@
         <g class="lids"><circle cx="42" cy="34" r="7.4" fill="#a9a3b5" stroke="none"/><circle cx="70" cy="34" r="7.4" fill="#a9a3b5" stroke="none"/><path d="M35 35q7 5 14 0M63 35q7 5 14 0" fill="none"/></g>
         <path d="M53 44h6l-3 3.4z" fill="#1d1836"/><path d="M56 48c0 4-5 5-7 2M56 48c0 4 5 5 7 2M34 46l-13-2M34 50l-12 3M78 46l13-2M78 50l12 3" fill="none"/>
         <path class="paw" d="M25 93c-3-9 0-16 6-16s9 7 7 16z" fill="#fff"/><path d="M74 93c-2-9 1-14 6-14s8 6 6 14z" fill="#fff"/>
-      </svg></button>
-    <div class="bar"><span><span lang="en">Hello</span><span lang="vi">Xin chào</span></span><button type="button" data-close aria-label="Close">&times;</button></div>
-    <div class="body">
-      <h1><span lang="en">Hi, I'm Nguyên&nbsp;Hải</span><span lang="vi">Chào, tôi là Nguyên&nbsp;Hải</span></h1>
-      <p class="lead"><span lang="en">I build apps in Đà&nbsp;Nẵng, and I'm looking for a <strong>full-time internship</strong>.</span><span lang="vi">Tôi làm ứng dụng ở Đà&nbsp;Nẵng và đang tìm vị trí <strong>thực tập toàn thời gian</strong>.</span></p>
-      <p class="row"><button type="button" class="button" data-open="projects"><span lang="en">See my projects</span><span lang="vi">Xem dự án của tôi</span></button><a href="NguyenHongNguyenHai_CV.pdf" target="_blank" rel="noreferrer"><span lang="en">Open PDF CV</span><span lang="vi">Mở CV PDF</span></a></p>
-      <p class="glance"><span><b>3.58</b> GPA</span><span><b>890</b> TOEIC</span><span><b>6/9</b> <span lang="en">semesters on scholarship</span><span lang="vi">kỳ có học bổng</span></span></p>
-    </div>
-  </section>
-  <section class="window about" id="about" style="--w:440px" aria-label="about" hidden>
-    <div class="bar"><span><span lang="en">About me</span><span lang="vi">Về tôi</span></span><button type="button" data-close aria-label="Close">&times;</button></div>
-    <div class="body">
-      <img class="me" src="assets/portrait.jpg" width="768" height="830" alt="Nguyễn Hồng Nguyên Hải">
-      <dl class="facts"><div><dt>GPA / 4.00</dt><dd>3.58</dd></div><div><dt>TOEIC / 990</dt><dd>890</dd></div><div><dt><span lang="en">on scholarship</span><span lang="vi">kỳ học bổng</span></dt><dd>6/9</dd></div></dl>
-      <p><span lang="en">Software Engineering student at Vietnam-Korea University (VKU) since 2022.</span><span lang="vi">Sinh viên Kỹ thuật phần mềm tại Đại học Việt - Hàn (VKU) từ 2022.</span></p>
-      <p style="margin-top:12px;font-weight:600">Python, Flutter, FastAPI, n8n, MySQL, Firebase, Supabase</p>
-    </div>
-  </section>
-  <section class="window projects" id="projects" style="--w:600px" aria-label="projects" hidden>
-    <div class="bar"><span><span lang="en">Projects</span><span lang="vi">Dự án</span></span><button type="button" data-close aria-label="Close">&times;</button></div>
-    <div class="body">
-      <div class="pair">
-        <a href="https://github.com/L1m-NguyenHai/GuideTar" target="_blank" rel="noreferrer"><img src="assets/GuideTar1.png" alt=""><strong>GuideTar</strong><span lang="en">Finds the chords in any song and helps you learn them.</span><span lang="vi">Tìm hợp âm trong bài hát và giúp bạn học chơi.</span></a>
-        <a href="https://github.com/L1m-NguyenHai/VKUTK" target="_blank" rel="noreferrer"><img src="assets/vkutk-plugins.png" alt=""><strong>VKUTK</strong><span lang="en">Plugin toolkit for VKU students. Consolation Prize, AI4Life 2025.</span><span lang="vi">Bộ công cụ plugin cho sinh viên VKU. Giải Khuyến khích AI4Life 2025.</span></a>
-      </div>
-      <ul><li><a href="https://github.com/L1m-NguyenHai/Lim-Harness" target="_blank" rel="noreferrer">Open Harness</a><span><span lang="en">Local AI workspace that hides personal data</span><span lang="vi">AI chạy trên máy, che dữ liệu cá nhân</span></span></li><li><a href="https://github.com/L1m-NguyenHai/Sentiment-Masking-Bert" target="_blank" rel="noreferrer">Sentiment-Masking-Bert</a><span><span lang="en">Reads the feeling in Vietnamese text</span><span lang="vi">Đọc cảm xúc trong văn bản tiếng Việt</span></span></li><li><a href="https://github.com/L1m-NguyenHai/SVM_handgesture" target="_blank" rel="noreferrer">SVM_handgesture</a><span><span lang="en">Recognises hand gestures from a webcam</span><span lang="vi">Nhận diện cử chỉ tay qua webcam</span></span></li><li><a href="https://github.com/L1m-NguyenHai/Tauri_Color_Grading" target="_blank" rel="noreferrer">Tauri Color Grading</a><span><span lang="en">Makes a light-to-dark scale from one colour</span><span lang="vi">Tạo dải sáng tối từ một màu</span></span></li></ul>
-    </div>
-  </section>
-  <section class="window work" id="work" style="--w:400px" aria-label="work" hidden>
-    <div class="bar"><span><span lang="en">Work</span><span lang="vi">Kinh nghiệm</span></span><button type="button" data-close aria-label="Close">&times;</button></div>
-    <div class="body">
-      <ul><li><strong>AGEST Vietnam</strong><span><span lang="en">Đà Nẵng, August - October (3 months)</span><span lang="vi">Đà Nẵng, tháng 8 - 10 (3 tháng)</span></span></li><li><strong>SkyTech Technology Development</strong><span><span lang="en">Intern, July - October 2025</span><span lang="vi">Thực tập sinh, tháng 7 - 10/2025</span></span></li></ul>
-    </div>
-  </section>
-  <section class="window contact" id="contact" style="--w:440px" aria-label="contact" hidden>
-    <div class="bar"><span><span lang="en">Contact</span><span lang="vi">Liên hệ</span></span><button type="button" data-close aria-label="Close">&times;</button></div>
-    <div class="body">
-      <h2><span lang="en">Have an internship open?</span><span lang="vi">Đang tuyển thực tập sinh?</span></h2>
-      <a class="mail" href="mailto:nguyenhai.30704@gmail.com">nguyenhai.30704@gmail.com</a>
-      <p class="row"><a href="tel:0777543918">0777&nbsp;543&nbsp;918</a><a href="https://github.com/L1m-NguyenHai" target="_blank" rel="noreferrer">GitHub</a><a href="https://facebook.com/HaiNguyenIT" target="_blank" rel="noreferrer">Facebook</a></p>
-    </div>
-  </section>
+      </svg></button><img data-stop src="assets/portrait.jpg" width="768" height="830" alt="Nguyễn Hồng Nguyên Hải"></div>
+    </section>
 
-  <div class="task"><div class="open"></div><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button><time></time></div>
+    <section class="flip" id="projects">
+      <div class="text">
+        <h2 class="r">Open Harness</h2>
+        <p class="r" style="--d:.12s"><span lang="en">An AI workspace that runs on your own PC. If you use an online model, it hides your personal data first.</span><span lang="vi">Không gian làm việc với AI chạy ngay trên máy bạn. Khi dùng mô hình online, app che dữ liệu cá nhân trước khi gửi.</span></p>
+        <p class="meta r" style="--d:.12s"><span lang="en">Graduation project, team of two. Rust, Tauri, React</span><span lang="vi">Đồ án tốt nghiệp, nhóm 2 người. Rust, Tauri, React</span></p>
+        <p class="r" style="--d:.12s"><a href="https://github.com/L1m-NguyenHai/Lim-Harness" target="_blank" rel="noreferrer"><span lang="en">Open Harness on GitHub</span><span lang="vi">Open Harness trên GitHub</span></a></p>
+      </div>
+      <div class="frame r" data-stop><img src="assets/open-harness.png" width="1400" height="788" alt="Open Harness: a chat with a model on this machine and the diagram it drew">
+        <div class="mask r"><small><span lang="en">What the online model receives</span><span lang="vi">Mô hình online nhận được</span></small><p><span lang="en">Email <i data-as="EMAIL_1">lan.pham@example.com</i> or call <i data-as="PHONE_1">0912 345 678</i></span><span lang="vi">Gửi tới <i data-as="EMAIL_1">lan.pham@example.com</i> hoặc gọi <i data-as="PHONE_1">0912 345 678</i></span></p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="text">
+        <h2 class="r">GuideTar</h2>
+        <p class="r" style="--d:.12s"><span lang="en">Give it any song. It finds the chords and helps you learn to play them.</span><span lang="vi">Đưa vào một bài hát, app tự tìm hợp âm và giúp bạn học chơi.</span></p>
+        <p class="meta r" style="--d:.12s">Flutter, FastAPI, Supabase, CNN-LSTM</p>
+        <p class="r" style="--d:.12s"><a href="https://github.com/L1m-NguyenHai/GuideTar" target="_blank" rel="noreferrer"><span lang="en">GuideTar on GitHub</span><span lang="vi">GuideTar trên GitHub</span></a></p>
+      </div>
+      <div class="frame r" data-stop><img src="assets/GuideTar1.png" width="1154" height="630" alt="GuideTar mobile app"></div>
+    </section>
+
+    <section class="flip">
+      <div class="text">
+        <h2 class="r">VKUTK</h2>
+        <p class="r" style="--d:.12s"><span lang="en">A toolkit for students at my university. Every feature is a plugin you can add or remove while it runs.</span><span lang="vi">Bộ công cụ cho sinh viên trường tôi. Mỗi tính năng là một plugin, thêm hay gỡ ngay khi đang chạy.</span></p>
+        <p class="r" style="--d:.12s"><span class="award"><span lang="en">Consolation Prize, AI4Life 2025</span><span lang="vi">Giải Khuyến khích AI4Life 2025</span></span></p>
+        <p class="meta r" style="--d:.12s">TypeScript, Python, n8n, Docker</p>
+        <p class="r" style="--d:.12s"><a href="https://github.com/L1m-NguyenHai/VKUTK" target="_blank" rel="noreferrer"><span lang="en">VKUTK on GitHub</span><span lang="vi">VKUTK trên GitHub</span></a></p>
+      </div>
+      <div class="frame r" data-stop><img src="assets/vkutk-plugins.png" alt="VKUTK plugin manager"></div>
+    </section>
+
+    <section class="plain" data-stop="right">
+      <div class="r"><h2><span lang="en">Where I've worked</span><span lang="vi">Nơi tôi đã làm việc</span></h2><ul><li><strong>AGEST Vietnam</strong><span><span lang="en">Đà Nẵng, August - October (3 months)</span><span lang="vi">Đà Nẵng, tháng 8 - 10 (3 tháng)</span></span></li><li><strong>SkyTech Technology Development</strong><span><span lang="en">Intern, July - October 2025</span><span lang="vi">Thực tập sinh, tháng 7 - 10/2025</span></span></li></ul></div>
+      <div class="r" style="--d:.12s"><h2><span lang="en">What I work with</span><span lang="vi">Công nghệ tôi dùng</span></h2><p class="skills">Python, Flutter, FastAPI, n8n, MySQL, Firebase, Supabase</p></div>
+    </section>
+
+    <section class="plain" data-stop="left">
+      <h2 class="r"><span lang="en">Smaller things I made</span><span lang="vi">Những thứ nhỏ hơn tôi đã làm</span></h2>
+      <ul class="r" style="--d:.12s;margin-top:0"><li><a href="https://github.com/L1m-NguyenHai/Sentiment-Masking-Bert" target="_blank" rel="noreferrer">Sentiment-Masking-Bert</a><span><span lang="en">Reads the feeling in Vietnamese text</span><span lang="vi">Đọc cảm xúc trong văn bản tiếng Việt</span></span></li><li><a href="https://github.com/L1m-NguyenHai/SVM_handgesture" target="_blank" rel="noreferrer">SVM_handgesture</a><span><span lang="en">Recognises hand gestures from a webcam</span><span lang="vi">Nhận diện cử chỉ tay qua webcam</span></span></li><li><a href="https://github.com/L1m-NguyenHai/Tauri_Color_Grading" target="_blank" rel="noreferrer">Tauri Color Grading</a><span><span lang="en">Makes a light-to-dark scale from one colour</span><span lang="vi">Tạo dải sáng tối từ một màu</span></span></li></ul>
+    </section>
+
+    <div class="end" id="contact">
+      <h2 class="r"><span lang="en">Have an internship open?</span><span lang="vi">Đang tuyển thực tập sinh?</span></h2>
+      <a class="mail r" href="mailto:nguyenhai.30704@gmail.com">nguyenhai.30704@gmail.com</a>
+      <p class="row r"><a href="tel:0777543918">0777&nbsp;543&nbsp;918</a><a href="https://github.com/L1m-NguyenHai" target="_blank" rel="noreferrer">GitHub</a><a href="https://facebook.com/HaiNguyenIT" target="_blank" rel="noreferrer">Facebook</a></p>
+      <div class="river"></div><div class="pier"></div><div class="pier"></div><div class="pier"></div><div class="pier"></div>
+    </div>
+  </main>
 
   <script>
     const langs = document.querySelectorAll("[data-lang]");
@@ -195,95 +205,103 @@
     setLanguage(saved === "vi" ? "vi" : "en");
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const wins = [...document.querySelectorAll(".window")], open = document.querySelector(".open");
-    const small = () => innerWidth <= 700;
-    // Where each window first appears, as a share of the free space.
-    const SPOT = { home: [.36, .5], photo: [.93, 0], about: [.74, .62], projects: [.62, .12], work: [.8, .3], contact: [.5, .78] };
-    let z = 10;
+    // Content is visible without JavaScript; the class below is what allows it to start hidden.
+    const root = document.documentElement;
+    if (!calm) {
+      root.classList.add("js");
+      const seen = new IntersectionObserver((es) => es.forEach((e) => {
+        if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+        e.target.classList.add("in");
+        seen.unobserve(e.target);
+      }), { rootMargin: "0px 0px -14% 0px" });
+      document.querySelectorAll(".r").forEach((n) => seen.observe(n));
+    }
 
-    function place(w, left, top) {
-      const maxL = innerWidth - w.offsetWidth - 8, maxT = innerHeight - 54 - Math.min(w.offsetHeight, 120);
-      w.style.left = Math.max(8, Math.min(left, maxL)) + "px";
-      w.style.top = Math.max(8, Math.min(top, maxT)) + "px";
-    }
-    function spot(w) {
-      const [fx, fy] = SPOT[w.id], x0 = small() ? 0 : 124, y0 = small() ? 104 : 14;
-      const freeX = innerWidth - x0 - w.offsetWidth - 20, freeY = innerHeight - 62 - y0 - w.offsetHeight;
-      const cat = w.id === "home" ? 92 : 0;
-      place(w, small() ? (innerWidth - w.offsetWidth) / 2 : x0 + Math.max(0, freeX) * fx, y0 + cat + Math.max(0, freeY - cat) * (small() ? .25 : fy));
-    }
-    function focusWin(w) {
-      wins.forEach((n) => n.classList.toggle("front", n === w));
-      if (w) w.style.zIndex = ++z;
-      tasks();
-    }
-    function show(id, move = true) {
-      const w = document.getElementById(id), fresh = w.hidden;
-      w.hidden = false;
-      if (fresh) { spot(w); w.classList.remove("pop"); void w.offsetWidth; w.classList.add("pop"); }
-      focusWin(w);
-      if (move) w.querySelector("[data-close]").focus({ preventScroll: true });
-    }
-    function close(w) {
-      w.hidden = true;
-      focusWin(wins.filter((n) => !n.hidden).sort((p, q) => q.style.zIndex - p.style.zIndex)[0]);
-    }
-    function tasks() {
-      open.replaceChildren(...wins.filter((w) => !w.hidden).map((w) => {
-        const n = document.createElement("button");
-        n.type = "button";
-        n.append(...[...w.querySelector(".bar > span").parentElement.firstElementChild.childNodes].map((c) => c.cloneNode(true)));
-        n.setAttribute("aria-pressed", w.classList.contains("front"));
-        n.addEventListener("click", () => focusWin(w));
-        return n;
-      }));
-    }
-    document.querySelectorAll("[data-open]").forEach((n) => n.addEventListener("click", () => show(n.dataset.open)));
-    wins.forEach((w) => {
-      w.addEventListener("pointerdown", () => { if (!w.classList.contains("front")) focusWin(w); });
-      w.querySelector("[data-close]").addEventListener("click", () => close(w));
-      const bar = w.querySelector(".bar");
-      bar.addEventListener("pointerdown", (e) => {
-        if (e.target.closest("button") || e.button) return;
-        const r = w.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
-        w.classList.remove("pop");
-        bar.setPointerCapture(e.pointerId);
-        const move = (m) => place(w, m.clientX - dx, m.clientY - dy);
-        bar.addEventListener("pointermove", move);
-        const stop = () => { bar.removeEventListener("pointermove", move); };
-        bar.addEventListener("pointerup", stop, { once: true });
-        bar.addEventListener("pointercancel", stop, { once: true });
+    // The dragon: one long path from the photo, behind every picture, down to the Dragon Bridge.
+    // Scrolling draws it. It crosses the page only in the gaps, so it never runs under text.
+    const main = document.querySelector("main"), svg = document.querySelector(".dragon"), end = document.querySelector(".end");
+    const body = svg.querySelectorAll(".body"), head = svg.querySelector(".head"), fire = svg.querySelector(".fire");
+    const piers = [...document.querySelectorAll(".pier")];
+    let table = [], windLen = 0, total = 0, flight = 1, at = 0, angle = 90, size = 1, moving = false;
+
+    function box(n) { let y = 0, x = 0, p = n; while (p && p !== main) { y += p.offsetTop; x += p.offsetLeft; p = p.offsetParent; } return { x, y, w: n.offsetWidth, h: n.offsetHeight }; }
+    function build() {
+      const W = main.clientWidth, H = main.offsetHeight, phone = innerWidth <= 800;
+      const thick = phone ? 15 : 30;
+      size = phone ? .62 : 1;
+      svg.setAttribute("width", W); svg.setAttribute("height", H);
+      const pts = [];
+      document.querySelectorAll("[data-stop]").forEach((n, i) => {
+        const b = box(n), kind = n.dataset.stop;
+        if (i === 0) { pts.push([b.x + b.w / 2, b.y + b.h - 40, b.y + b.h - 6]); return; }
+        const s = phone ? box(n.closest("section")) : b;
+        const x = phone ? (i % 2 ? 6 : W - 6) : kind === "left" ? Math.max(18, b.x - 46) : kind === "right" ? Math.min(W - 18, b.x + b.w + 46) : b.x + b.w / 2;
+        pts.push([x, s.y + (phone ? -6 : 10), s.y + s.h - (phone ? -6 : 10)]);
       });
-    });
-    addEventListener("keydown", (e) => { if (e.key === "Escape") { const w = document.querySelector(".window.front:not([hidden])"); if (w) close(w); } });
-    addEventListener("resize", () => wins.filter((w) => !w.hidden).forEach((w) => place(w, w.offsetLeft, w.offsetTop)));
+      const deck = H - (phone ? 130 : 170) + 4, x0 = phone ? 10 : W * .08, step = W * (phone ? .18 : .205);
+      let d = `M${pts[0][0]} ${pts[0][1]}V${pts[0][2]}`;
+      const cross = (x1, y1, x2, y2) => { const m = (y2 - y1) * .62; d += `C${x1} ${y1 + m} ${x2} ${y2 - m} ${x2} ${y2}`; };
+      for (let i = 1; i < pts.length; i++) { const [px, , py] = pts[i - 1], [x, y1, y2] = pts[i]; cross(px, py, x, y1); d += `V${y2}`; }
+      const last = pts[pts.length - 1];
+      cross(last[0], last[2], x0, Math.min(deck - 150, last[2] + 330)); d += `V${deck}`;
+      const probe = body[0];
+      probe.setAttribute("d", d);
+      windLen = probe.getTotalLength();
+      const rise = phone ? 92 : Math.min(210, W * .15);
+      for (let k = 0; k < 3; k++) { const a = x0 + step * k, b = a + step; d += `C${a + step * .22} ${deck - rise * 1.33} ${b - step * .22} ${deck - rise * 1.33} ${b} ${deck}`; }
+      const a = x0 + step * 3;
+      d += `C${a + W * .025} ${deck - rise * .9} ${a + W * .05} ${deck - rise} ${a + W * .085} ${deck - rise}`;
+      body.forEach((n, i) => { n.setAttribute("d", d); n.setAttribute("stroke-width", thick + (i ? 0 : phone ? 5 : 7)); });
+      total = probe.getTotalLength();
+      body.forEach((n) => n.setAttribute("stroke-dasharray", `${total} ${total}`));
+      table = [];
+      for (let i = 0; i <= 260; i++) { const l = windLen * i / 260; table.push([probe.getPointAtLength(l).y, l]); }
+      piers.forEach((p, i) => { p.style.left = x0 + step * i + "px"; });
+      flight = Math.min(innerHeight * .55, 480);
+      at = goal(); paint();
+    }
+    // Length of dragon to show: follow the scroll line on the way down, then cross the bridge over the last stretch.
+    function goal() {
+      if (calm) return total;
+      const max = root.scrollHeight - innerHeight, left = max - scrollY;
+      if (left < flight) return windLen + (total - windLen) * Math.min(1, 1 - (left - 6) / (flight - 6));
+      const y = scrollY + innerHeight * (.86 - .12 * Math.min(1, scrollY / 500));
+      const free = max - flight, near = Math.max(0, 1 - (free - scrollY) / 500);
+      let i = table.findIndex((t) => t[0] > y);
+      const l = i < 0 ? windLen : i === 0 ? 0 : table[i - 1][1] + (table[i][1] - table[i - 1][1]) * (y - table[i - 1][0]) / (table[i][0] - table[i - 1][0] || 1);
+      return l + (windLen - l) * near;
+    }
+    function paint() {
+      body.forEach((n) => n.setAttribute("stroke-dashoffset", total - at));
+      const p = body[0].getPointAtLength(at), q = body[0].getPointAtLength(Math.max(0, at - 6));
+      const want = at >= total - 2 ? 0 : Math.atan2(p.y - q.y, p.x - q.x) * 180 / Math.PI;
+      let turn = ((want - angle + 540) % 360) - 180;
+      angle += calm ? turn : turn * .3;
+      const flip = Math.cos(angle * Math.PI / 180) < -.05 ? -1 : 1;
+      head.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${angle}) scale(${size} ${size * flip})`);
+      fire.classList.toggle("on", at > total - 4);
+      return Math.abs(turn) > .6;
+    }
+    function frame() {
+      const g = goal(), gap = g - at;
+      at = Math.abs(gap) < .8 ? g : at + gap * .13;
+      const turning = paint();
+      moving = at !== g || turning;
+      if (moving) requestAnimationFrame(frame);
+    }
+    function wake() { if (!moving) { moving = true; requestAnimationFrame(frame); } }
+    addEventListener("scroll", wake, { passive: true });
+    new ResizeObserver(() => { build(); wake(); }).observe(main);
+    document.querySelectorAll("[data-lang]").forEach((n) => n.addEventListener("click", () => { build(); wake(); }));
 
-    // The cat watches the pointer and says hello when petted; the dragon breathes fire like the real bridge.
-    const cat = document.querySelector(".cat"), pupils = cat.querySelector(".pupils"), say = document.querySelector(".say"), fire = document.querySelector(".fire");
+    const cat = document.querySelector(".cat"), pupils = cat.querySelector(".pupils");
     addEventListener("pointermove", (e) => {
       const r = cat.getBoundingClientRect();
-      if (!r.width) return;
-      const a = Math.atan2(e.clientY - r.top - 34, e.clientX - r.left - 56), d = Math.min(3.2, Math.hypot(e.clientY - r.top - 34, e.clientX - r.left - 56) / 40);
+      if (r.bottom < 0) return;
+      const x = e.clientX - r.left - 56, y = e.clientY - r.top - 34, a = Math.atan2(y, x), d = Math.min(3.2, Math.hypot(x, y) / 40);
       pupils.setAttribute("transform", `translate(${(Math.cos(a) * d).toFixed(2)} ${(Math.sin(a) * d * .7).toFixed(2)})`);
     }, { passive: true });
-    let quiet;
-    cat.addEventListener("click", () => {
-      cat.classList.remove("hi"); void cat.offsetWidth; cat.classList.add("hi");
-      say.classList.add("on");
-      clearTimeout(quiet);
-      quiet = setTimeout(() => say.classList.remove("on"), 1700);
-    });
-    function breathe() { fire.classList.remove("on"); void fire.getBoundingClientRect(); fire.classList.add("on"); }
-    document.querySelector(".wall").addEventListener("click", breathe);
-    if (!calm) { setTimeout(breathe, 1800); setInterval(breathe, 14000); }
-
-    const clock = document.querySelector("time");
-    const tick = () => { clock.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); };
-    tick(); setInterval(tick, 10000);
-
-    if (!small()) show("photo", false);
-    show("home", false);
-    document.fonts.ready.then(() => { const h = document.getElementById("home"); if (!h.hidden) spot(h); });
+    cat.addEventListener("click", () => { cat.classList.remove("hi"); void cat.offsetWidth; cat.classList.add("hi"); });
   </script>
 </body>
 </html>
